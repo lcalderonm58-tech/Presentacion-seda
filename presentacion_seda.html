@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calidad de Prendas de Seda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 80%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        h1 {
+            color: #764ba2;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+        }
+        
+        p, li {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        ul {
+            margin-left: 30px;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .slide-number {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            color: white;
+            font-size: 1.2em;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffd89b 0%, #19547b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .intro {
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.5em;
+            margin-top: 20px;
+        }
+        
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Portada -->
+        <div class="slide active intro">
+            <div class="emoji">🧵✨</div>
+            <h1>CALIDAD DE PRENDAS<br>ELABORADAS EN SEDA</h1>
+            <p class="subtitle">Una guía completa sobre el tejido más lujoso</p>
+        </div>
+        
+        <!-- Slide 2: ¿Qué es la Seda? -->
+        <div class="slide">
+            <h2>¿Qué es la Seda?</h2>
+            <p>La seda es una <span class="highlight">fibra natural</span> producida por el gusano de seda (Bombyx mori) durante su proceso de metamorfosis.</p>
+            
+            <h3>Características principales:</h3>
+            <ul>
+                <li>Fibra proteica natural compuesta principalmente por fibroína</li>
+                <li>Suavidad excepcional y brillo natural</li>
+                <li>Resistencia sorprendente para su delicadeza</li>
+                <li>Propiedades termorreguladores únicas</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 3: Tipos de Seda -->
+        <div class="slide">
+            <h2>Tipos de Seda según su Calidad</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Seda Mulberry (Grado A)</h3>
+                    <p>La más fina y valorada. Producida por gusanos alimentados exclusivamente con hojas de morera. Brillo excepcional y textura uniforme.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Seda Tussah</h3>
+                    <p>Seda salvaje con textura más rugosa. Color naturalmente dorado o marrón. Más asequible pero resistente.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Seda Charmeuse</h3>
+                    <p>Tejido de satén con un lado brillante y otro mate. Ideal para prendas fluidas y elegantes.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Seda Dupioni</h3>
+                    <p>Textura irregular con "slubs". Perfecta para trajes formales y decoración.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Indicadores de Calidad -->
+        <div class="slide">
+            <h2>Indicadores de Calidad en Prendas de Seda</h2>
+            
+            <h3>1. Momme (mm) - La unidad de medida</h3>
+            <p>El peso de la seda se mide en "momme". <strong>Mayor momme = Mayor calidad</strong></p>
+            <ul>
+                <li>8-11 mm: Calidad básica (bufandas ligeras)</li>
+                <li>12-19 mm: Calidad estándar (blusas, vestidos)</li>
+                <li>20-30 mm: Calidad superior (ropa de cama, prendas de lujo)</li>
+            </ul>
+            
+            <h3>2. Grado de la seda</h3>
+            <ul>
+                <li><strong>Grado A:</strong> La más pura, fibras largas y uniformes</li>
+                <li><strong>Grado B:</strong> Buena calidad con algunas irregularidades</li>
+                <li><strong>Grado C:</strong> Calidad inferior, fibras cortas</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 5: Pruebas de Autenticidad -->
+        <div class="slide">
+            <h2>Cómo Verificar la Autenticidad</h2>
+            
+            <h3>Prueba del Tacto</h3>
+            <p>La seda genuina es suave pero ligeramente rugosa al tacto. Se calienta en la mano.</p>
+            
+            <h3>Prueba del Brillo</h3>
+            <p>El brillo de la seda auténtica cambia según el ángulo de la luz, creando un efecto iridiscente.</p>
+            
+            <h3>Prueba de Quemado (destructiva)</h3>
+            <p>La seda real huele a cabello quemado y se convierte en ceniza que se desmenuza fácilmente.</p>
+            
+            <h3>Prueba del Anillo</h3>
+            <p>Una bufanda de seda auténtica de tamaño completo puede pasar a través de un anillo de bodas.</p>
+        </div>
+        
+        <!-- Slide 6: Beneficios -->
+        <div class="slide">
+            <h2>Beneficios de las Prendas de Seda</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>💆 Para la Piel</h3>
+                    <ul>
+                        <li>Hipoalergénica</li>
+                        <li>Reduce la fricción</li>
+                        <li>Retiene la humedad</li>
+                        <li>Aminoácidos beneficiosos</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>💇 Para el Cabello</h3>
+                    <ul>
+                        <li>Previene el frizz</li>
+                        <li>Reduce la rotura</li>
+                        <li>Mantiene peinados</li>
+                        <li>No absorbe humectantes</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🌡️ Termorregulación</h3>
+                    <ul>
+                        <li>Fresca en verano</li>
+                        <li>Cálida en invierno</li>
+                        <li>Transpirable</li>
+                        <li>Absorbe humedad</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>✨ Durabilidad</h3>
+                    <ul>
+                        <li>Resistente al desgarro</li>
+                        <li>Mantiene la forma</li>
+                        <li>No acumula estática</li>
+                        <li>Años de vida útil</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Cuidado -->
+        <div class="slide">
+            <h2>Cuidado y Mantenimiento</h2>
+            
+            <h3>Lavado:</h3>
+            <ul>
+                <li>Preferiblemente lavado a mano con agua fría</li>
+                <li>Usar detergentes suaves o específicos para seda</li>
+                <li>No retorcer ni escurrir fuertemente</li>
+                <li>Evitar el cloro y blanqueadores</li>
+            </ul>
+            
+            <h3>Secado:</h3>
+            <ul>
+                <li>Secar a la sombra, nunca bajo luz solar directa</li>
+                <li>No usar secadora</li>
+                <li>Enrollar en toalla para eliminar exceso de agua</li>
+            </ul>
+            
+            <h3>Planchado:</h3>
+            <ul>
+                <li>Planchar del revés mientras está ligeramente húmeda</li>
+                <li>Usar temperatura baja (máximo 150°C)</li>
+                <li>No usar vapor directo</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 8: Almacenamiento -->
+        <div class="slide">
+            <h2>Almacenamiento y Conservación</h2>
+            
+            <h3>Recomendaciones:</h3>
+            <ul>
+                <li>Guardar en lugares frescos y secos</li>
+                <li>Usar fundas de tela transpirable, nunca plástico</li>
+                <li>Evitar perchas metálicas que pueden dejar marcas</li>
+                <li>Proteger de la luz solar directa</li>
+                <li>Mantener alejada de perfumes y desodorantes</li>
+            </ul>
+            
+            <h3>Protección contra plagas:</h3>
+            <p>La seda puede ser atacada por polillas. Usar repelentes naturales como lavanda o cedro.</p>
+        </div>
+        
+        <!-- Slide 9: Inversión -->
+        <div class="slide">
+            <h2>La Seda como Inversión en Calidad</h2>
+            
+            <h3>Factores que justifican el precio:</h3>
+            <ul>
+                <li>Proceso de producción laborioso y delicado</li>
+                <li>Se necesitan 3,000 capullos para 1 kg de seda</li>
+                <li>Durabilidad superior a fibras sintéticas</li>
+                <li>Beneficios para la salud y bienestar</li>
+                <li>Elegancia y versatilidad atemporal</li>
+            </ul>
+            
+            <h3>Valor a largo plazo:</h3>
+            <p>Una prenda de seda de calidad, bien cuidada, puede durar <strong>décadas</strong> manteniendo su belleza y funcionalidad.</p>
+        </div>
+        
+        <!-- Slide 10: Conclusión -->
+        <div class="slide intro">
+            <h2>Conclusiones</h2>
+            <div class="emoji">🎯</div>
+            <ul style="text-align: left; max-width: 800px; margin: 0 auto;">
+                <li>La seda es una inversión en calidad, comodidad y salud</li>
+                <li>Conocer los indicadores de calidad ayuda a tomar decisiones informadas</li>
+                <li>El cuidado apropiado garantiza la longevidad de las prendas</li>
+                <li>La seda auténtica ofrece beneficios que ninguna fibra sintética puede igualar</li>
+            </ul>
+            <p style="margin-top: 40px; font-size: 1.8em; color: #764ba2;"><strong>¡Invierte en seda, invierte en ti!</strong></p>
+        </div>
+    </div>
+    
+    <div class="slide-number">
+        <span id="current">1</span> / <span id="total">10</span>
+    </div>
+    
+    <div class="controls">
+        <button onclick="previousSlide()">← Anterior</button>
+        <button onclick="nextSlide()">Siguiente →</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+    </script>
+</body>
+</html>
